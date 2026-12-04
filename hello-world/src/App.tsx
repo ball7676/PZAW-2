@@ -1,6 +1,7 @@
 import "./App.css";
 import { useState } from "react";
 
+let canWork = false;
 
 export default function App() {
     const [CharacterForm, setCharacterForm] = useState({
@@ -42,7 +43,17 @@ export default function App() {
             return;
         }
 
+        canWork = true;
+
         console.log(CharacterForm);
+    }
+
+    function handleChange(e: React.ChangeEvent<any>){
+        e.preventDefault();
+
+        const ValidationErrors = validateForm()
+        setErrors(ValidationErrors);
+
     }
 
     function validateForm() {
@@ -74,12 +85,16 @@ export default function App() {
         if (CharacterForm.description.length > 200) {
             errors.description = "Opis nie może mieć więcej niż 200 znaków";
         }
+
+        if (Object.keys(errors).length > 0) {
+            canWork = false;
+        }
         return errors;
     }
 
     return (
         <>
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} onBlur={handleChange}>
             <div>
                 <label htmlFor="name">Imię:</label>
                 <input
@@ -154,10 +169,12 @@ export default function App() {
                 {errors.level && <p className="error">{errors.level}</p>}
                 {errors.description && <p className="error">{errors.description}</p>}
 
-                <div>
-                    <br/>
-                    {!(CharacterForm.name.length === 0) && !errors.name && !errors.race && !errors.class && !errors.level && !errors.description && <p className="character">Imię: {CharacterForm.name}, Rasa: {CharacterForm.race}, Klasa: {CharacterForm.class}, Poziom: {CharacterForm.level}, Opis: {CharacterForm.description}, Postać publiczna: {CharacterForm.isPublic ? "Publiczna" : "Nie Publiczna"}, </p>}
-                </div>
+                { canWork && 
+                    <div>
+                        <br/>
+                        {!(CharacterForm.name.length === 0) && !errors.name && !errors.race && !errors.class && !errors.level && !errors.description && <p className="character">Imię: {CharacterForm.name}, Rasa: {CharacterForm.race}, Klasa: {CharacterForm.class}, Poziom: {CharacterForm.level}, Opis: {CharacterForm.description}, Postać publiczna: {CharacterForm.isPublic ? "Publiczna" : "Nie Publiczna"}, </p>}
+                    </div>
+                }
             </div>
         </form>
         </>
