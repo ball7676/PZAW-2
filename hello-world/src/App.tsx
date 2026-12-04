@@ -104,6 +104,7 @@ export default function App() {
                     value={CharacterForm.name}
                     onChange={(e) => setCharacterForm({...CharacterForm, name: e.target.value})}
                 />
+                <br/><br/>
 
                 <label htmlFor="race:">Rasa:</label>
                 <select
@@ -118,6 +119,7 @@ export default function App() {
                         <option value="Krasnolud">Krasnolud</option>
                         <option value="Ork">Ork</option>
                 </select>
+                <br/><br/>
 
                 <label htmlFor="class:">Klasa:</label>
                 <select
@@ -131,6 +133,7 @@ export default function App() {
                         <option value="Mag">Mag</option>
                         <option value="Łucznik">Łucznik</option>
                 </select>
+                <br/><br/>
 
                 <label htmlFor="level:">Poziom:</label>
                 <input
@@ -140,6 +143,7 @@ export default function App() {
                     value={CharacterForm.level}
                     onChange={(e) => setCharacterForm({...CharacterForm, level: Number(e.target.value)})}
                     />
+                <br/><br/>
 
                 <label htmlFor="description:">Opis:</label>
                 <textarea
@@ -148,6 +152,9 @@ export default function App() {
                     value={CharacterForm.description}
                     onChange={(e) => setCharacterForm({...CharacterForm, description: e.target.value})}
                     />
+                <br/>
+                <p>{CharacterForm.description.length}/200</p>
+                <br/>
 
                 <label htmlFor="isPublic:">Postać publiczna:</label>
                 <input
@@ -156,12 +163,26 @@ export default function App() {
                     checked={CharacterForm.isPublic}
                     onChange={(e) => setCharacterForm({...CharacterForm, isPublic: e.target.checked})}
                     />
+                <br/><br/>
 
                 <button
                     type="submit"
                     >
                     Stwórz postać
                 </button>
+
+                <button type="reset" onClick={() => {
+                    setCharacterForm({
+                        name: "",
+                        race: "",
+                        class: "",
+                        level: 1,
+                        description: "",
+                        isPublic: false,
+                    });
+                    setErrors({});
+                    canWork = false;
+                }}> Wyczyść pola </button>
 
                 {errors.name && <p className="error">{errors.name}</p>}
                 {errors.race && <p className="error">{errors.race}</p>}
